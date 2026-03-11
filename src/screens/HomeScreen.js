@@ -1,13 +1,16 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Image } from 'react-native';
+import { AuthContext } from '../context/AuthContext';
 
 export default function HomeScreen({ navigation }) {
+  const { userInfo } = useContext(AuthContext);
+
   return (
     <ScrollView style={styles.container}>
       <View style={styles.header}>
         <View>
-          <Text style={styles.greeting}>Hello, Sarah 👋</Text>
-          <Text style={styles.subGreeting}>How is Max doing today?</Text>
+          <Text style={styles.greeting}>Hello, {userInfo?.name?.split(' ')[0] || 'Friend'} 👋</Text>
+          <Text style={styles.subGreeting}>How is your pet doing today?</Text>
         </View>
         <Image 
           source={{ uri: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop' }} 
@@ -51,8 +54,8 @@ const styles = StyleSheet.create({
   header: { flexDirection: 'row', justifyContent: 'space-between', padding: 24, paddingTop: 60, backgroundColor: '#fff' },
   greeting: { fontSize: 24, fontWeight: 'bold', color: '#1e293b' },
   subGreeting: { fontSize: 16, color: '#64748b', marginTop: 4 },
-  avatar: { wIdth: 50, height: 50, roundedRadius: 25, borderRadius: 25 },
-  card: { backgroundColor: '#22c55e', margin: 20, padding: 24, borderRadius: 24, shadowColor: '#22c55e', shadowOffset: { wIdth: 0, height: 10 }, shadowOpacity: 0.3, shadowRadius: 20 },
+  avatar: { width: 50, height: 50, borderRadius: 25 },
+  card: { backgroundColor: '#22c55e', margin: 20, padding: 24, borderRadius: 24, shadowColor: '#22c55e', shadowOffset: { width: 0, height: 10 }, shadowOpacity: 0.3, shadowRadius: 20 },
   cardTitle: { color: '#fff', fontSize: 18, fontWeight: 'bold' },
   cardSubtitle: { color: '#f0fdf4', fontSize: 14, marginTop: 8 },
   btnPrimary: { backgroundColor: '#fff', paddingVertical: 10, paddingHorizontal: 20, borderRadius: 12, alignSelf: 'flex-start', marginTop: 16 },
